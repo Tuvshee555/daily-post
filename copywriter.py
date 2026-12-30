@@ -1,9 +1,9 @@
 """Chooses what each run posts, and keeps every word in Mongolian.
 
-bank.json holds finished, hand-written posts. Every other run DeepSeek writes a
-fresh post on the same topic, then proofreads it. Anything that breaks the
-rules in check_post() is thrown away and the finished post is used instead, so
-a bad or missing AI answer can never stop a run or reach the Page.
+bank.json holds finished, hand-written posts and is used by default, because in
+live tests DeepSeek's Mongolian was clearly weaker. With AI_COPY=on, every
+other run DeepSeek writes a new post on the topic and proofreads it; whatever
+breaks check_post() is dropped and the finished post is used instead.
 """
 
 import json
@@ -166,7 +166,9 @@ def candidates(run_number, brand):
     """Yield posts to try, best first. The last ones are always finished posts."""
     bank = load_bank()
     base = bank[run_number % len(bank)]
-    if run_number % 2:
+    # Counts rounds too, so an even-sized bank still gives every topic an AI turn.
+    ai_turn = (run_number + run_number // len(bank)) % 2 == 1
+    if ai_turn and os.environ.get("AI_COPY", "").strip().lower() == "on":
         for attempt in (1, 2):
             try:
                 yield _write(base, brand)

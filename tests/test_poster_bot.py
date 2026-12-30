@@ -59,9 +59,16 @@ def test_bad_copy_is_rejected(change, reason):
 @pytest.mark.parametrize("answer", ["not json", '{"headline": 5}', "[]", "null"])
 def test_bad_ai_answer_falls_back_to_finished_post(monkeypatch, answer):
     monkeypatch.setenv("DEEP_SEEK_KEY", "k")
+    monkeypatch.setenv("AI_COPY", "on")
     monkeypatch.setattr(copywriter.requests, "post", lambda *a, **k: Reply(
         {"choices": [{"message": {"content": answer}}]}))
     assert next(copywriter.candidates(1, BRAND)) == BANK[1]
+
+
+def test_ai_copy_is_off_by_default(monkeypatch):
+    monkeypatch.setenv("DEEP_SEEK_KEY", "k")
+    monkeypatch.setattr(copywriter, "_ask", lambda m: pytest.fail("AI called"))
+    assert [next(copywriter.candidates(n, BRAND)) for n in range(len(BANK))] == BANK
 
 
 def test_text_that_cannot_fit_is_refused():

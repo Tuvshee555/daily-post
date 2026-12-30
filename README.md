@@ -6,9 +6,9 @@ Instagram account. Runs on GitHub Actions at about 11:17, 16:17 and 20:17 Ulaanb
 ## Each run
 
 1. Checks the Facebook token. If it is dead the run stops with instructions and spends nothing.
-2. Picks the next post in `bank.json`. Every other run DeepSeek writes a new post on that topic and
-   proofreads it. Copy with English words, wrong letters, invented numbers or text that doesn't fit
-   is dropped and the finished post is used.
+2. Takes the next finished post from `bank.json`. Copy with English words, wrong letters or text that
+   doesn't fit is refused. (Set the repository variable `AI_COPY` to `on` to let DeepSeek write every
+   other post. It is off because its Mongolian was weaker in live tests.)
 3. Renders a 1440×1800 poster in one of four layouts: chat, missed messages, comparison, prices.
 4. Commits the image to `images/` (the repo must stay public so Meta can fetch it) and posts it.
 
@@ -25,7 +25,7 @@ Instagram account. Runs on GitHub Actions at about 11:17, 16:17 and 20:17 Ulaanb
 | Secret | Needed for |
 |---|---|
 | `FB_PAGE_ACCESS_TOKEN` | Posting. Make one by following the steps at the top of `get_fb_token.py` |
-| `DEEPSEEK_API_KEY` or `DEEP_SEEK_KEY` | Fresh AI copy. Optional |
+| `DEEPSEEK_API_KEY` or `DEEP_SEEK_KEY` | Only with `AI_COPY` = `on` |
 | `OPENAI_API_KEY` | Photo backgrounds on posts that have a `scene`. Optional, paid per image |
 
 ## See a poster without posting

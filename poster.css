@@ -34,14 +34,14 @@ h1 em{font-style:normal;color:var(--blue)}
 .missed .tag,.missed .sub{color:#a9b8dc}.missed .trial{color:#fff}
 .missed .body{justify-content:center;gap:24px;margin-top:40px}
 .note{display:flex;align-items:center;gap:28px;background:#18244a;border-radius:34px;padding:32px 36px;font-size:37px;font-weight:600;line-height:1.25}
-.note time{font-weight:800;font-size:33px;color:#7fb0ff;min-width:122px;flex:none}
+.note time{font-weight:800;font-size:33px;color:#7fb0ff;min-width:142px;flex:none}
 .note.last{background:#fff;color:var(--ink)}.note.last time{color:#d92d20}
 
 /* compare */
 .compare .body{flex-direction:row;gap:24px}
 .col{flex:1;min-width:0;border-radius:44px;padding:42px 38px;display:flex;flex-direction:column}
 .col h2{font-size:50px;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
-.col p{flex:1;display:flex;align-items:center;gap:22px;font-size:35px;font-weight:600;line-height:1.25;border-top:3px solid}
+.col p{flex:1;display:flex;align-items:center;gap:22px;font-size:35px;font-weight:600;line-height:1.25;border-top:3px solid;padding:16px 0}
 .col svg{width:46px;height:46px;flex:none}
 .l{background:#f1f3f8;color:#5b6785}.l p{border-color:#dde2ec}
 .r{background:var(--blue);color:#fff}.r p{border-color:#5486f2}
