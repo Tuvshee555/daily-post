@@ -1,3 +1,2 @@
-requests
-Pillow
-openai
+requests>=2.31,<3
+playwright>=1.49,<2

@@ -10,8 +10,8 @@ env/
 sample.png
 *.png
 
-# Last used content angle (local rotation state)
-last_angle.txt
+# Generated poster + caption
+out/
 
 # OS / editor
 .DS_Store

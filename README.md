@@ -1,46 +1,35 @@
 # daily-post
 
-Automated social media posting for **Nexon Shop AI** — runs on GitHub Actions
-3× daily and publishes a branded image + caption to Facebook and Instagram.
+Makes a finished Mongolian poster and caption and publishes it to a Facebook Page and its linked
+Instagram account. Runs on GitHub Actions at about 11:17, 16:17 and 20:17 Ulaanbaatar time.
 
-## What it does
+## Each run
 
-On each run, `post.py`:
+1. Checks the Facebook token. If it is dead the run stops with instructions and spends nothing.
+2. Picks the next post in `bank.json`. Every other run DeepSeek writes a new post on that topic and
+   proofreads it. Copy with English words, wrong letters, invented numbers or text that doesn't fit
+   is dropped and the finished post is used.
+3. Renders a 1440×1800 poster in one of four layouts: chat, missed messages, comparison, prices.
+4. Commits the image to `images/` (the repo must stay public so Meta can fetch it) and posts it.
 
-1. Refreshes the Facebook page token (long-lived exchange).
-2. Picks a content template via a weekday × time-slot rotation (21 templates =
-   7 days × 3 daily runs), so it never repeats the same post twice in a row and
-   each week is different.
-3. Renders a 1080×1080 branded image with Pillow (navy→purple gradient + headline).
-4. Commits the image to this repo (`images/`) via the GitHub API and uses its
-   public raw URL — uses the automatic `GITHUB_TOKEN`, no extra secret needed.
-5. Posts the photo to the Facebook Page.
-6. Posts the photo to Instagram (create container → publish).
-7. Logs exactly what was posted and whether it succeeded.
+## What to edit
 
-## Setup
+| File | What it controls |
+|---|---|
+| `brand.json` | Name, Page ID, button word, trial offer, prices, hashtags |
+| `bank.json` | The finished posts |
+| `poster.css` | The look |
 
-1. Add these **repository secrets** (Settings → Secrets and variables → Actions):
-   - `FB_PAGE_ACCESS_TOKEN`
-   - `FB_APP_ID`
-   - `FB_APP_SECRET`
+## Secrets (Settings → Secrets and variables → Actions)
 
-   (Image hosting commits to this repo via the automatic `GITHUB_TOKEN` — no
-   extra secret. The repo must be **public** so Facebook/Instagram can fetch the
-   raw image URL.)
-2. The Facebook token must be a **Page token** with `pages_manage_posts` and
-   `instagram_content_publish`, and the Instagram account must be a
-   Business/Creator account linked to the Page.
+| Secret | Needed for |
+|---|---|
+| `FB_PAGE_ACCESS_TOKEN` | Posting. Make one by following the steps at the top of `get_fb_token.py` |
+| `DEEPSEEK_API_KEY` or `DEEP_SEEK_KEY` | Fresh AI copy. Optional |
+| `OPENAI_API_KEY` | Photo backgrounds on posts that have a `scene`. Optional, paid per image |
 
-## Schedule
+## See a poster without posting
 
-Runs at **9am, 1pm, 6pm UTC** daily (`cron: "0 9,13,18 * * *"`).
-You can also trigger it manually from the **Actions** tab (workflow_dispatch).
-
-## Local test
-
-```bash
-pip install -r requirements.txt
-# set the 4 env vars, then:
-python post.py
-```
+**Actions → Social Media Auto-Post → Run workflow** with *Preview only* ticked, then download the
+`poster` artifact. Locally: `pip install -r requirements.txt && python post.py --preview` (needs
+Google Chrome, or set `CHROME_PATH`). Tests: `pip install pytest && pytest`.

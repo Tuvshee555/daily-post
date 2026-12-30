@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Delete images older than 30 days
         run: |
@@ -24,12 +24,12 @@ jobs:
             echo "deleted=0" >> "$GITHUB_ENV"
             exit 0
           fi
-          # Filenames look like images/post_YYYYMMDD_HHMMSS.png — derive age
+          # Filenames look like images/post_YYYYMMDD_HHMMSS.jpg — derive age
           # from the embedded date (checkout resets file mtimes, so we can't
           # rely on -mtime here).
           cutoff=$(date -u -d '30 days ago' +%Y%m%d)
           deleted=0
-          for f in images/post_*.png; do
+          for f in images/post_*.png images/post_*.jpg; do
             [ -e "$f" ] || continue
             d=$(basename "$f" | sed -E 's/post_([0-9]{8})_.*/\1/')
             if [ -n "$d" ] && [ "$d" -lt "$cutoff" ]; then

@@ -33,7 +33,7 @@ import sys
 
 import requests
 
-GRAPH = "https://graph.facebook.com/v19.0"
+GRAPH = "https://graph.facebook.com/v25.0"
 PAGE_ID = "1079728475218630"  # the Sello AI / Nexon Shop AI page
 
 
